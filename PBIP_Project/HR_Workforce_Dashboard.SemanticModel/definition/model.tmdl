@@ -1,0 +1,31 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder", "Fact_Employee", "Fact_Headcount_Monthly", "Dim_Date", "Dim_Department", "Dim_Position", "Dim_Manager", "Dim_RecruitmentSource", "Dim_ExitReason", "Ref_Annual_Movement", "_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Fact_Employee
+ref table Fact_Headcount_Monthly
+ref table Dim_Date
+ref table Dim_Department
+ref table Dim_Position
+ref table Dim_Manager
+ref table Dim_RecruitmentSource
+ref table Dim_ExitReason
+ref table Ref_Annual_Movement
+ref table _Measures
+ref table DateTableTemplate_e597d4c7-2738-47b9-9e10-7a5bfaedf5da
+ref table LocalDateTable_04ce391b-7a87-4754-b407-beaac5372cad
+ref table LocalDateTable_9b64228f-4b32-4ed6-9cc1-42f81be6891e
+
+ref cultureInfo en-US
+

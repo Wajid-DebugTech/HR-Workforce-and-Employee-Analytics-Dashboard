@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p8_detail",
+  "displayName": "Employee Detail",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "drillemp",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Employee"
+              }
+            },
+            "Property": "EmployeeName"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "drill_emp_binding",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "Param_emp",
+        "boundFilter": "drillemp",
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Employee"
+              }
+            },
+            "Property": "EmployeeName"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+table Dim_Manager
+	lineageTag: b5f3422d-29bb-42a2-b547-ddea75390a88
+
+	column ManagerID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 282055f6-25d3-451e-871a-25b07d1bff0c
+		summarizeBy: none
+		sourceColumn: ManagerID
+
+	column ManagerName
+		dataType: string
+		lineageTag: bb3574f1-809d-41c1-a15c-a6b95ca4451f
+		summarizeBy: none
+		sourceColumn: ManagerName
+
+	partition Dim_Manager = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\Dim_Manager.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"ManagerID", Int64.Type}, {"ManagerName", type text}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,27 @@
+table Dim_Department
+	lineageTag: 7f8bcc5e-7c45-4dd9-a474-dab6caad4835
+
+	column DeptID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ccf9da80-06f9-41d1-8d38-5926e22c7084
+		summarizeBy: none
+		sourceColumn: DeptID
+
+	column Department
+		dataType: string
+		lineageTag: 84f2819f-0cff-4c56-bcdd-4e4b8edb4a00
+		summarizeBy: none
+		sourceColumn: Department
+
+	partition Dim_Department = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\Dim_Department.csv"), [Delimiter=",", Columns=2, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"DeptID", Int64.Type}, {"Department", type text}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,32 @@
+PositionID,Position,PositionLevel,DeptID
+1,Accountant I,Staff,1
+2,Administrative Assistant,Staff,1
+3,Area Sales Manager,Manager,5
+4,BI Developer,Staff,3
+5,BI Director,Executive / Director,3
+6,CIO,Executive / Director,3
+7,Data Analyst,Staff,3
+8,Data Architect,Senior,3
+9,Database Administrator,Staff,3
+10,Director of Operations,Executive / Director,4
+11,Director of Sales,Executive / Director,5
+12,Enterprise Architect,Senior,3
+13,IT Director,Executive / Director,3
+14,IT Manager - DB,Manager,3
+15,IT Manager - Infra,Manager,3
+16,IT Manager - Support,Manager,3
+17,IT Support,Staff,3
+18,Network Engineer,Staff,3
+19,President & CEO,Executive / Director,2
+20,Principal Data Architect,Senior,3
+21,Production Manager,Manager,4
+22,Production Technician I,Staff,4
+23,Production Technician II,Senior,4
+24,Sales Manager,Manager,5
+25,Senior BI Developer,Senior,3
+26,Shared Services Manager,Manager,1
+27,Software Engineer,Staff,6
+28,Software Engineering Manager,Manager,6
+29,Sr. Accountant,Senior,1
+30,Sr. DBA,Senior,3
+31,Sr. Network Engineer,Senior,3

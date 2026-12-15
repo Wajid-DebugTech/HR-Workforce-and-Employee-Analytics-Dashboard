@@ -1,0 +1,33 @@
+table Dim_ExitReason
+	lineageTag: bbd3d4ba-8738-4ca0-b0a7-9e0e568e5649
+
+	column ExitReasonID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1c7f805e-ea32-4674-bcf7-213332927f30
+		summarizeBy: none
+		sourceColumn: ExitReasonID
+
+	column ExitReason
+		dataType: string
+		lineageTag: 70d699fa-be1f-4867-8bf0-7ea49ab547d1
+		summarizeBy: none
+		sourceColumn: ExitReason
+
+	column ExitReasonGroup
+		dataType: string
+		lineageTag: f17e24a0-5642-4ad1-887c-e1d7501b14c3
+		summarizeBy: none
+		sourceColumn: ExitReasonGroup
+
+	partition Dim_ExitReason = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\Dim_ExitReason.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"ExitReasonID", Int64.Type}, {"ExitReason", type text}, {"ExitReasonGroup", type text}}, "en-US")
+				in
+					Typed
+

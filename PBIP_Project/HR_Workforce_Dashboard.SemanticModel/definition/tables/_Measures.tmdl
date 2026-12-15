@@ -1,0 +1,144 @@
+table _Measures
+	lineageTag: 390dcd8f-19c2-4c35-815d-970668297d1b
+
+	/// Headcount at the end of the selected period (snapshot)
+	measure 'Total Employees' = CALCULATE(COUNTROWS(Fact_Headcount_Monthly), LASTDATE(Fact_Headcount_Monthly[MonthEnd]))
+		formatString: #,0
+		lineageTag: 313ee7a0-c023-462e-8ec6-cfbcdb473ffe
+
+	/// Employees hired in the selected period
+	measure 'New Hires' = CALCULATE(COUNTROWS(Fact_Employee), USERELATIONSHIP(Dim_Date[Date], Fact_Employee[HireDate]))
+		formatString: #,0
+		lineageTag: c9f1d3da-06b5-4c42-aaf0-94abb76b3d18
+
+	/// Employees who left in the selected period
+	measure 'Employees Exited' = CALCULATE(COUNTROWS(Fact_Employee), Fact_Employee[IsExit] = 1, USERELATIONSHIP(Dim_Date[Date], Fact_Employee[TerminationDate]))
+		formatString: #,0
+		lineageTag: 9b40e986-90f4-4496-bb20-04788e5fc23d
+
+	measure 'Voluntary Exits' = CALCULATE([Employees Exited], Fact_Employee[ExitType] = "Voluntary")
+		formatString: #,0
+		lineageTag: b8fd0ec5-2eda-4cf7-bb0f-ebacb8c4db8e
+
+	measure 'Net Change' = [New Hires] - [Employees Exited]
+		formatString: #,0;-#,0;0
+		lineageTag: 265329bb-88a0-4436-a293-7dceb3334f35
+
+	measure 'Employee Months' = COUNTROWS(Fact_Headcount_Monthly)
+		formatString: #,0
+		lineageTag: 95097d92-e12d-48bc-9d76-8fafeb019676
+
+	measure 'Average Headcount' = DIVIDE([Employee Months], DISTINCTCOUNT(Fact_Headcount_Monthly[MonthEnd]))
+		formatString: #,0.0
+		lineageTag: 5f234534-7aa6-45d2-a1f1-093b35471f30
+
+	/// Exits / average month-end headcount in the period
+	measure 'Attrition Rate' = DIVIDE([Employees Exited], [Average Headcount])
+		formatString: 0.0%
+		lineageTag: 21350d80-c5c0-4967-9ddb-5b8a529ed840
+
+	/// Exits / employee-years
+	measure 'Annualised Attrition %' = DIVIDE([Employees Exited], [Employee Months] / 12)
+		formatString: 0.0%
+		lineageTag: f3299bca-6f32-43b4-b239-1fa2a89b7fd0
+
+	measure 'Opening Date' = EOMONTH(MIN(Dim_Date[Date]), -1)
+		formatString: yyyy-mm-dd
+		lineageTag: 9fa81ba0-e35f-41d9-af35-80ceee27350d
+
+	measure 'Opening Headcount' = VAR OpeningDate = [Opening Date] RETURN CALCULATE(COUNTROWS(Fact_Headcount_Monthly), ALL(Dim_Date), Fact_Headcount_Monthly[MonthEnd] = OpeningDate)
+		formatString: #,0
+		lineageTag: 2a384ab3-78fb-4dba-a762-3b96aae0e854
+
+	measure 'Exits From Opening Group' = VAR OpeningDate = [Opening Date] RETURN CALCULATE([Employees Exited], Fact_Employee[HireDate] <= OpeningDate)
+		formatString: #,0
+		lineageTag: a14f86d6-b105-4c4f-99a6-78f8f8e79b29
+
+	measure 'Retention Rate' = DIVIDE([Opening Headcount] - [Exits From Opening Group], [Opening Headcount])
+		formatString: 0.0%
+		lineageTag: 20044347-6651-453f-ac57-a4eae8a6a7ab
+
+	measure 'Company Attrition Rate' = CALCULATE([Annualised Attrition %], REMOVEFILTERS(Dim_Department), REMOVEFILTERS(Dim_Position), REMOVEFILTERS(Dim_Manager), REMOVEFILTERS(Dim_RecruitmentSource), REMOVEFILTERS(Dim_ExitReason), REMOVEFILTERS(Fact_Employee))
+		formatString: 0.0%
+		lineageTag: 15bdc031-9efd-41d8-8232-43bf762c9d3b
+
+	measure 'Attrition Colour' = IF([Annualised Attrition %] > [Company Attrition Rate], "#C8553D", "#2E5E8C")
+		lineageTag: 210e5610-1c38-4f09-9bc8-32008ecadc19
+
+	/// Current employees (not affected by the date slicer)
+	measure 'Current Employees' = CALCULATE(COUNTROWS(Fact_Employee), Fact_Employee[IsActive] = 1)
+		formatString: #,0
+		lineageTag: ea8b1c4c-23b4-4569-9369-5efaf9470276
+
+	measure 'Average Salary' = CALCULATE(AVERAGE(Fact_Employee[Salary]), Fact_Employee[IsActive] = 1)
+		formatString: $#,0
+		lineageTag: 260bfe8d-655d-4cb7-b7d4-59808d64e47d
+
+	measure 'Annual Payroll' = CALCULATE(SUM(Fact_Employee[Salary]), Fact_Employee[IsActive] = 1)
+		formatString: $#,0
+		lineageTag: b5c0058d-aa86-4f96-a62b-7bebc58052b8
+
+	measure 'Average Tenure (Years)' = CALCULATE(AVERAGE(Fact_Employee[TenureYears]), Fact_Employee[IsActive] = 1)
+		formatString: 0.00
+		lineageTag: 062480ea-41a0-4999-8c39-106b7b250759
+
+	measure 'Average Performance Score' = CALCULATE(AVERAGE(Fact_Employee[PerformanceScoreNum]), Fact_Employee[IsActive] = 1)
+		formatString: 0.00
+		lineageTag: f4c14f7d-651d-4f20-9f7e-e67930be1381
+
+	measure 'Low Performer %' = DIVIDE(CALCULATE(COUNTROWS(Fact_Employee), Fact_Employee[IsActive] = 1, Fact_Employee[PerformanceScoreNum] <= 2), [Current Employees])
+		formatString: 0.0%
+		lineageTag: 2b0b9c55-70bb-4651-aec5-8432da2a50a5
+
+	/// Proxy: absence days / 260 working days
+	measure 'Absenteeism Rate %' = DIVIDE(CALCULATE(AVERAGE(Fact_Employee[AbsenteeismRate]), Fact_Employee[IsActive] = 1), 100)
+		formatString: 0.00%
+		lineageTag: 5eff9a7c-598d-458b-bd7a-4ec96cb6d768
+
+	measure 'Average Absence Days' = CALCULATE(AVERAGE(Fact_Employee[Absences]), Fact_Employee[IsActive] = 1)
+		formatString: 0.0
+		lineageTag: 331ba59c-afe7-4abf-ba7a-81ef275d7aec
+
+	measure 'Average Satisfaction' = CALCULATE(AVERAGE(Fact_Employee[SatisfactionScore]), Fact_Employee[IsActive] = 1)
+		formatString: 0.00
+		lineageTag: 6637760c-c5b2-437c-8377-74815566e5e6
+
+	measure 'Average Engagement' = CALCULATE(AVERAGE(Fact_Employee[EngagementScore]), Fact_Employee[IsActive] = 1)
+		formatString: 0.00
+		lineageTag: 0cf51cf3-6eae-42db-b398-668464272516
+
+	/// Proxy: employees on at least one special project
+	measure 'Development Participation %' = DIVIDE(CALCULATE(COUNTROWS(Fact_Employee), Fact_Employee[IsActive] = 1, Fact_Employee[HasSpecialProject] = 1), [Current Employees])
+		formatString: 0.0%
+		lineageTag: 507a7c26-ffd0-4add-aefc-04738b8e0263
+
+	measure 'High Risk Employees' = CALCULATE(COUNTROWS(Fact_Employee), Fact_Employee[RiskLevel] = "High")
+		formatString: #,0
+		lineageTag: 1a6140b3-51b3-4c00-b26d-720a252d3bb0
+
+	/// Pay as a ratio of the median for the same job title
+	measure 'Average Compa-Ratio' = CALCULATE(AVERAGE(Fact_Employee[CompaRatio]), Fact_Employee[IsActive] = 1)
+		formatString: 0.000
+		lineageTag: 650142f5-cf42-4ada-ac23-694ef71dc094
+
+	measure 'Headcount Share %' = DIVIDE([Total Employees], CALCULATE([Total Employees], REMOVEFILTERS(Dim_Department)))
+		formatString: 0.0%
+		lineageTag: 8dd25bd3-a668-4c68-91e5-aed709c00867
+
+	column Dummy
+		dataType: string
+		isHidden
+		lineageTag: f14c3478-b0ab-46b5-a015-9abec2a7faf4
+		summarizeBy: none
+		sourceColumn: Dummy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+					Source = #table({"Dummy"}, {{1}})
+				in
+					Source
+

@@ -1,0 +1,69 @@
+table Ref_Annual_Movement
+	lineageTag: 89b36e81-eb5f-4ef9-b546-ddeeca85e725
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 53fa9509-4b7d-4b70-b8f5-6ebd9c91ef03
+		summarizeBy: none
+		sourceColumn: Year
+
+	column OpeningHeadcount
+		dataType: int64
+		formatString: 0
+		lineageTag: 510ae6c8-b4f4-4edc-9eec-18f24989322e
+		summarizeBy: none
+		sourceColumn: OpeningHeadcount
+
+	column Hires
+		dataType: int64
+		formatString: 0
+		lineageTag: 941d2b75-42d9-4bd3-9d9f-85ef349b1bc3
+		summarizeBy: none
+		sourceColumn: Hires
+
+	column Exits
+		dataType: int64
+		formatString: 0
+		lineageTag: 84f99d2e-cdc2-4f1e-a9f2-4b0f3c204575
+		summarizeBy: none
+		sourceColumn: Exits
+
+	column ClosingHeadcount
+		dataType: int64
+		formatString: 0
+		lineageTag: 4680d52c-7d15-4fbd-bbb3-2cf075f32622
+		summarizeBy: none
+		sourceColumn: ClosingHeadcount
+
+	column AverageHeadcount
+		dataType: double
+		formatString: #,0.00
+		lineageTag: f7a04f24-a315-4255-92bc-1013c9d6d78b
+		summarizeBy: none
+		sourceColumn: AverageHeadcount
+
+	column AttritionRatePct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ec0a0a18-c36a-46d4-9666-22080daed0b0
+		summarizeBy: none
+		sourceColumn: AttritionRatePct
+
+	column RetentionRatePct
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 97be843e-afd3-4147-952e-fc903d0dc52e
+		summarizeBy: none
+		sourceColumn: RetentionRatePct
+
+	partition Ref_Annual_Movement = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\Ref_Annual_Movement.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Year", Int64.Type}, {"OpeningHeadcount", Int64.Type}, {"Hires", Int64.Type}, {"Exits", Int64.Type}, {"ClosingHeadcount", Int64.Type}, {"AverageHeadcount", type number}, {"AttritionRatePct", type number}, {"RetentionRatePct", type number}}, "en-US")
+				in
+					Typed
+

@@ -1,0 +1,106 @@
+table Dim_Date
+	lineageTag: 99cf32aa-169c-42c4-a66a-d4fe2d57b4c8
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 7ec9b825-ee44-4444-9092-597046a788c9
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: d2881f5c-5a36-415c-8612-10e3788aa01d
+		summarizeBy: none
+		sourceColumn: Year
+
+	column QuarterNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6a2c0f3c-858d-40f8-8542-067209192e0c
+		summarizeBy: none
+		sourceColumn: QuarterNumber
+
+	column Quarter
+		dataType: string
+		lineageTag: 8341988b-b787-4d31-b57d-b47c7857f258
+		summarizeBy: none
+		sourceColumn: Quarter
+		sortByColumn: QuarterNumber
+
+	column YearQuarter
+		dataType: string
+		lineageTag: da067751-3c3e-4f96-bf4e-8eacc90765a2
+		summarizeBy: none
+		sourceColumn: YearQuarter
+
+	column MonthNumber
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4db3e6c1-c8b0-47e7-976e-dcdd40bdd69b
+		summarizeBy: none
+		sourceColumn: MonthNumber
+
+	column MonthName
+		dataType: string
+		lineageTag: f352f06d-0c6c-462f-98a5-8fd3cc251e42
+		summarizeBy: none
+		sourceColumn: MonthName
+		sortByColumn: MonthNumber
+
+	column MonthShort
+		dataType: string
+		lineageTag: bfc825ea-4c21-458b-ae5a-c420e2dd73c2
+		summarizeBy: none
+		sourceColumn: MonthShort
+		sortByColumn: MonthNumber
+
+	column YearMonth
+		dataType: string
+		lineageTag: 9eb8d4b8-4dc0-4d90-83e2-33054d518136
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column MonthEndDate
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 4c51ff35-40a2-4016-ade5-c1b9dd38a027
+		summarizeBy: none
+		sourceColumn: MonthEndDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IsMonthEnd
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 409b1b47-cee2-4482-ac94-8b4037f3f22b
+		summarizeBy: none
+		sourceColumn: IsMonthEnd
+
+	column IsLast12Months
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d37bec17-5847-4439-b7e4-4e4008def4d8
+		summarizeBy: none
+		sourceColumn: IsLast12Months
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\Dim_Date.csv"), [Delimiter=",", Columns=12, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"Date", type date}, {"Year", Int64.Type}, {"QuarterNumber", Int64.Type}, {"Quarter", type text}, {"YearQuarter", type text}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"MonthShort", type text}, {"YearMonth", type text}, {"MonthEndDate", type date}, {"IsMonthEnd", Int64.Type}, {"IsLast12Months", Int64.Type}}, "en-US")
+				in
+					Typed
+

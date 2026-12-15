@@ -1,0 +1,19 @@
+ExitReasonID,ExitReason,ExitReasonGroup
+0,Still Employed,Still Employed
+1,Another position,Better Opportunity / Career
+2,unhappy,Work Environment
+3,more money,Compensation
+4,career change,Better Opportunity / Career
+5,hours,Work Environment
+6,attendance,Performance / Conduct
+7,return to school,Personal / Life Event
+8,relocation out of area,Personal / Life Event
+9,performance,Performance / Conduct
+10,retiring,Personal / Life Event
+11,military,Personal / Life Event
+12,"no-call, no-show",Performance / Conduct
+13,maternity leave - did not return,Personal / Life Event
+14,medical issues,Personal / Life Event
+15,Learned that he is a gangster,Performance / Conduct
+16,Fatal attraction,Performance / Conduct
+17,gross misconduct,Performance / Conduct

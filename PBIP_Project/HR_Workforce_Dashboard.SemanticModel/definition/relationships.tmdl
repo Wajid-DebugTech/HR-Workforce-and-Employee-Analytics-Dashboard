@@ -1,0 +1,48 @@
+relationship 5c07452f-595c-86ab-899c-386bbc8d84cb
+	fromColumn: Fact_Employee.DeptID
+	toColumn: Dim_Department.DeptID
+
+relationship 01aeeeae-7757-faf0-ea00-d23a40abea10
+	fromColumn: Fact_Employee.PositionID
+	toColumn: Dim_Position.PositionID
+
+relationship b8406ba7-c82b-bdfe-eb2a-60432f4ef3c3
+	fromColumn: Fact_Employee.ManagerID
+	toColumn: Dim_Manager.ManagerID
+
+relationship 88d0de16-4b72-7c65-6963-7413c0ad312e
+	fromColumn: Fact_Employee.SourceID
+	toColumn: Dim_RecruitmentSource.SourceID
+
+relationship 64ec40ae-fc52-f022-773b-37f2f4a8f27d
+	fromColumn: Fact_Employee.ExitReasonID
+	toColumn: Dim_ExitReason.ExitReasonID
+
+relationship 685031d9-d5a1-fe39-fdb3-8a6f8516dcc9
+	fromColumn: Fact_Headcount_Monthly.EmpID
+	toColumn: Fact_Employee.EmpID
+
+relationship 7e9ea8a4-ca19-7c0d-76d4-b7238deea588
+	fromColumn: Fact_Headcount_Monthly.MonthEnd
+	toColumn: Dim_Date.Date
+
+relationship 904e8e33-3275-d22b-f628-52c8f0387891
+	isActive: false
+	fromColumn: Fact_Employee.HireDate
+	toColumn: Dim_Date.Date
+
+relationship 91adaf2e-468c-57b1-96cf-551cf421f62e
+	isActive: false
+	fromColumn: Fact_Employee.TerminationDate
+	toColumn: Dim_Date.Date
+
+relationship a756ee80-51a1-4e83-9e24-f9b613396fe2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Employee.BirthDate
+	toColumn: LocalDateTable_04ce391b-7a87-4754-b407-beaac5372cad.Date
+
+relationship a4554653-41b4-4754-9fad-774965f6d9fe
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Employee.LastReviewDate
+	toColumn: LocalDateTable_9b64228f-4b32-4ed6-9cc1-42f81be6891e.Date
+

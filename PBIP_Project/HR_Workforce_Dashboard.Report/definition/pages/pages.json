@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p1_overview",
+    "p2_workforce",
+    "p3_recruitment",
+    "p4_attrition",
+    "p5_perf",
+    "p6_comp",
+    "p7_risk",
+    "p8_detail"
+  ],
+  "activePageName": "p5_perf"
+}

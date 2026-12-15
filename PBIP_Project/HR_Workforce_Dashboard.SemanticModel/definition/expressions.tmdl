@@ -1,0 +1,5 @@
+expression DataFolder = "c:\Users\sumay\OneDrive\Desktop\DebugTechTask\HR Workforce & Employee Analytics Dashboard\PowerBI_Data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 6f1b7f5c-1c3e-4c1a-9a53-0d9d3f6c2a10
+
+	annotation PBI_ResultType = Text
+

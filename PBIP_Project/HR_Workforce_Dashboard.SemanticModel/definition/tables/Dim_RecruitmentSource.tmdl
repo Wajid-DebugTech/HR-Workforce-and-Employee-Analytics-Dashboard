@@ -1,0 +1,33 @@
+table Dim_RecruitmentSource
+	lineageTag: e629a0f1-2a7a-47d0-bdb8-f772039282c8
+
+	column SourceID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: caea4372-ee7b-469d-bea4-7c6a5286e688
+		summarizeBy: none
+		sourceColumn: SourceID
+
+	column RecruitmentSource
+		dataType: string
+		lineageTag: e9a477e9-1392-431b-9dbf-d487af6ab174
+		summarizeBy: none
+		sourceColumn: RecruitmentSource
+
+	column SourceChannel
+		dataType: string
+		lineageTag: a3b4942d-6df2-4cdb-aff9-1b64512d5263
+		summarizeBy: none
+		sourceColumn: SourceChannel
+
+	partition Dim_RecruitmentSource = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\Dim_RecruitmentSource.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"SourceID", Int64.Type}, {"RecruitmentSource", type text}, {"SourceChannel", type text}}, "en-US")
+				in
+					Typed
+

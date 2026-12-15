@@ -1,0 +1,38 @@
+table Fact_Headcount_Monthly
+	lineageTag: 1596340f-ab0c-49bd-83d5-ff23bd9ba4b1
+
+	column EmpID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b07556b2-e64a-4860-9b2d-bd596cd4461a
+		summarizeBy: none
+		sourceColumn: EmpID
+
+	column MonthEnd
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e22db511-9fb4-4e02-bb2f-87bcc9789e45
+		summarizeBy: none
+		sourceColumn: MonthEnd
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column HeadcountFlag
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ce77c34e-b8f9-4df6-a348-05f4d188c602
+		summarizeBy: none
+		sourceColumn: HeadcountFlag
+
+	partition Fact_Headcount_Monthly = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\Fact_Headcount_Monthly.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"EmpID", Int64.Type}, {"MonthEnd", type date}, {"HeadcountFlag", Int64.Type}}, "en-US")
+				in
+					Typed
+

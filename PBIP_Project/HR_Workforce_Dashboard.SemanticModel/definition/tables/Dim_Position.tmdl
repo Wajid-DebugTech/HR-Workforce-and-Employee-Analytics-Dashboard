@@ -1,0 +1,41 @@
+table Dim_Position
+	lineageTag: e8b24ece-df20-45fa-afc7-135490fcd0f0
+
+	column PositionID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 32061767-fc3e-4ae1-beb7-423f96cc4f8e
+		summarizeBy: none
+		sourceColumn: PositionID
+
+	column Position
+		dataType: string
+		lineageTag: 59967594-185e-4e91-9284-a36758127bf6
+		summarizeBy: none
+		sourceColumn: Position
+
+	column PositionLevel
+		dataType: string
+		lineageTag: d3768c55-1655-4509-98d0-97cbb5429c1c
+		summarizeBy: none
+		sourceColumn: PositionLevel
+
+	column DeptID
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 247b4be1-86ec-426d-a7e6-64b85ba1a64d
+		summarizeBy: none
+		sourceColumn: DeptID
+
+	partition Dim_Position = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\Dim_Position.csv"), [Delimiter=",", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+					Typed = Table.TransformColumnTypes(Headers, {{"PositionID", Int64.Type}, {"Position", type text}, {"PositionLevel", type text}, {"DeptID", Int64.Type}}, "en-US")
+				in
+					Typed
+
